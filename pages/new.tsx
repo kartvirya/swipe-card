@@ -11,8 +11,8 @@ export default function Dummy() {
   const [leftSwipe, setLeftSwipe] = useState(0);
 
   const activeIndex = cards.length - 1;
-  const removeCard = (id: number, action: 'right' | 'left') => {
-    setCards((prev) => prev.filter((card) => card.id !== id));
+  const removeCard = (id: number | string, action: 'right' | 'left') => {
+    setCards((prev) => prev.filter((card) => String(card.id) !== String(id)));
     if (action === 'right') {
       setRightSwipe((prev) => prev + 1);
     } else {
@@ -24,11 +24,13 @@ export default function Dummy() {
       <Light />
       <AnimatePresence>
         {cards.length ? (
-          cards.map((card) => (
+          cards.map((card, index) => (
             <Card
               key={card.id}
               data={card}
-              active={card.id === activeIndex}
+              active={index === activeIndex}
+              index={index}
+              totalCards={cards.length}
               removeCard={removeCard}
             />
           ))

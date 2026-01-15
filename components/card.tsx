@@ -105,10 +105,6 @@ const Card = ({ data, active, index, totalCards, removeCard, isActiveCardDraggin
           marginTop: `${topMargin}px`,
         }}
         transition={{ 
-          type: 'spring', 
-          stiffness: 300, 
-          damping: 30,
-          mass: 0.8,
           opacity: { 
             duration: 0.4, 
             ease: 'easeOut',
@@ -147,8 +143,6 @@ const Card = ({ data, active, index, totalCards, removeCard, isActiveCardDraggin
             initial={{ backgroundColor: stackPosition === 1 ? '#808080' : stackPosition === 0 ? '#000000' : '#4F4F4F' }}
             animate={{ backgroundColor }}
             transition={{ 
-              duration: 0.5,
-              ease: [0.4, 0, 0.2, 1],
               type: 'spring',
               stiffness: 250,
               damping: 28
@@ -181,8 +175,6 @@ const Card = ({ data, active, index, totalCards, removeCard, isActiveCardDraggin
               initial={{ backgroundColor: stackPosition === 1 ? '#808080' : stackPosition === 0 ? '#000000' : '#4F4F4F' }}
               animate={{ backgroundColor }}
               transition={{ 
-                duration: 0.6,
-                ease: 'easeInOut',
                 type: 'spring',
                 stiffness: 200,
                 damping: 25
